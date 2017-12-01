@@ -22,3 +22,43 @@ Trong chương này, chúng ta sẽ đi sâu hơn và cách mà class trong Kotl
 
 ## 4.1 Defining class hierarchies
 ### 4.1.1 Interface in Kotlin: method with default implementations
+Chúng ta sẽ bắt đầu với cách khai báo và implementing interfaces.
+Interface trong Kotlin tương tự trong Java 8: chúng có thể chứa những abstract method, cũng như impl những method không phải abstract (tương tự java 8 default method) nhưng chúng không chứa bất kì trạng thái nào
+
+// image 1
+
+Cách khai báo interface với 1 abstract method
+Tất cả các class kp là abstract khi impl cái interface kia thì phải cung cấp implementation của cái method kia kìa, Ok
+Dưới đây là cách impl interface:
+
+// image 2
+
+Kotlin sử dụng dấu hai chấm ":" đằng sau class name thay thế cho extends và implement đang sử dụng trong java
+Interface method trong Kotlin có thể có default implementation. Không giống trong Java 8 nó không cần keyword **default**, mà nó chỉ cần cung cấp body cho method
+
+Thêm default method cho _Clickable_ interface 
+
+// image 3
+
+Nếu bạn impl interface _Clickable_ bạn cần phải override method _click()_
+Bạn có thể define lại method _showOff()_ hoặc cóc cần nếu bạn không sử dụng hoặc dùng default
+
+Giả sử bạn có 1 interface khác cũng define method _showOff()_ như nầy:
+
+// image 4
+
+Điều quái gì xảy ra nếu bạn imple cả 2 interface đều chó method _showOff()_
+
+**Note: Class Button sẽ phải override  public fun showOff() bởi vì nó kế thừa nhiều impl của nó**
+
+Bạn buộc phải override fun _showOff()_ nếu không trình biên dịch sẽ báo lỗi
+
+// image 5
+
+Vì cùng impl fun _showOff()_ nên lúc này phải phân biệt xem nên dùng super của thằng nào
+nên ta sẽ sử dụng :
+**super<Clickable>.showOff() để phân biệt**
+
+Tạo thể hiện của class Button và impl interface nào
+
+// image 6
