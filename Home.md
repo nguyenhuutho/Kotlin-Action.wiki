@@ -62,3 +62,37 @@ nên ta sẽ sử dụng :
 Tạo thể hiện của class Button và impl interface nào
 
 ![](https://github.com/nguyenhuutho/Kotlin-Action/blob/master/wiki/images/interface_6.png)
+
+### 4.1.2 Open, final, abstract modifier: final is default
+- Trong Kotlin mọi func của class cha **mặc định là final** để tránh cho các subclass tự ý override khi mình không muốn
+- Nếu bạn muốn cho phép tạo SubClass của một Class, bạn cần đánh dấu Class với keyword _open_
+- Ngoài ra bạn phải thêm _open_ cho toàn bộ các _fun_ và _properties_ mà bạn muốn SubClass được override
+
+![](https://github.com/nguyenhuutho/Kotlin-Action/blob/master/wiki/images/open_final_abstract/open_1.png)
+
+- Các _fun_ được _override_ từ _ParentClass_ hoặc _interface_ default là _open_, nếu ban muốn thay đổi, hoặc ngăn cấm không muốn cho kế thừa _function_ này nữa, bạn cần chỉ định function đó là _final_:
+
+![](https://github.com/nguyenhuutho/Kotlin-Action/blob/master/wiki/images/open_final_abstract/open_final_abs_2.png)
+
+> Bên lề: **Open classes and smart casts**
+ Một trong những lợi ích quan trọng khi class _default_ là _final_ là chúng cho phép _smart cast_ trong nhiều trường hợp.
+ 
+> _Smart Cast_ chỉ có thể sử dụng với các properties là _val_ và nó sẽ không có _custom accessor_.
+
+> Yêu cầu này nghĩa là _property_ phải là _final_, nếu không một _SubClass_ có thể _override_ property đó và định nghĩa một _custom accessor_, phá vỡ _requirement_ chính của _Smart Casts_.
+
+> Vì _properties_ mặc định là _final_, bạn có thể sử dụng _smart casts_ với hầu hết  các _properties_ mà cóc cần chỉ định rõ ràng kiểu của nó, điều này giúp tăng khả năng biểu diễu code.
+
+- Trong Kotlin cũng như Java bạn có thể khai báo một class là _abstract_, và class này không được được khởi tạo
+- Một _abstract_ class thường sẽ chứa những _abstract member_ không có _body_ và phải được _override_ từ SubClass
+- Abstract member luôn là _open_ vì thế bạn cóc cần chỉ định nó là_open_
+
+![](https://github.com/nguyenhuutho/Kotlin-Action/blob/master/wiki/images/open_final_abstract/open_final_abs_3.png)
+
+![](https://github.com/nguyenhuutho/Kotlin-Action/blob/master/wiki/images/open_final_abstract/open_final_abs_4.png)
+
+- Bảng trên mô tả các modifier trong class
+- Trong _interface_ bạn không được sử dụng: _final, open, abstract_
+- Các member trong _Interface_ luôn là _open_ bạn không được khai báo là _final_, nó là _abs func_ nếu nó ko có _body_
+
+>> Mẹo: Giống như Java, một class có thể impl nhiều interface nhưng chỉ extends được từ một class khác
