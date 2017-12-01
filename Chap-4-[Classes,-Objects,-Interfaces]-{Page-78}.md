@@ -82,3 +82,7 @@ Tạo thể hiện của class Button và impl interface nào
 - Các member trong _Interface_ luôn là _open_ bạn không được khai báo là _final_, nó là _abs func_ nếu nó ko có _body_
 
 >> Mẹo: Giống như Java, một class có thể impl nhiều interface nhưng chỉ extends được từ một class khác
+
+
+### 4.1.3 Visibility modifier: public is default
+
