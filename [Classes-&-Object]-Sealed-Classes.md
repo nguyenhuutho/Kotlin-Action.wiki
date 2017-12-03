@@ -13,6 +13,7 @@
       is Sum -> eval(expr1) + eval(expr2)
       NotANumber -> Double.NaN
 }
+```
 
 - Chú ý là classes extends subclass của một sealed class (kế thừa gián tiếp) có thể đặt ở bất cứ đâu, k nhất thiết cùng một file .kt
 - Lợi ích chính khi sử dụng Sealed class là khi bạn sử dụng chúng trong một _when expression_. Nếu nó có thể verify được tất cả các statement trong tất cả các case --> bạn sẽ không phải sử dụng nhánh _else_ nữa
